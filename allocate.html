@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Loading survey…</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<script>
+// Random allocation to one of eight Jisc Online Surveys versions.
+// Stores nothing, sets no cookies, receives no identifiers. Participants enter their Prolific ID inside the survey.
+// Use: allocate.html?study=A (main study)   or   allocate.html?study=AP (pilot)
+var BASE = "https://app.onlinesurveys.jisc.ac.uk/s/hull/football-discussion-";
+var VERSIONS = {
+  A: [ // stratum = role × scenario order × reason-to-scenario assignment
+    "a1", // representative · Cedar first · Cedar=preference
+    "a2", // representative · Cedar first · Cedar=principle
+    "a3", // representative · Birch first · Birch=preference
+    "a4", // representative · Birch first · Birch=principle
+    "a5", // personal · Cedar first · Cedar=preference
+    "a6", // personal · Cedar first · Cedar=principle
+    "a7", // personal · Birch first · Birch=preference
+    "a8"  // personal · Birch first · Birch=principle
+  ],
+  AP: ["a1-p","a2-p","a3-p","a4-p","a5-p","a6-p","a7-p","a8-p"] // pilot: same strata, with the extra page about the materials
+};
+(function(){
+  var q = new URLSearchParams(location.search);
+  var s = (q.get("study")||"A").toUpperCase();
+  var list = VERSIONS[s] || VERSIONS.A;
+  var r = new Uint32Array(1); crypto.getRandomValues(r);
+  location.replace(BASE + list[r[0] % list.length]);
+})();
+</script></head>
+<body><p>Loading the survey… If nothing happens within a few seconds, please enable JavaScript or return to Prolific and message the researcher.</p></body></html>
