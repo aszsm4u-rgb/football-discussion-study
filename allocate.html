@@ -5,7 +5,7 @@
 <script>
 // Random allocation to one of eight Jisc Online Surveys versions.
 // Stores nothing, sets no cookies, receives no identifiers. Participants enter their Prolific ID inside the survey.
-// Use: allocate.html?study=A (main study)   or   allocate.html?study=AP (pilot)
+// Use: allocate.html?study=A (main study)   or   allocate.html?study=AP2 (pilot)
 var BASE = "https://app.onlinesurveys.jisc.ac.uk/s/hull/football-discussion-";
 var VERSIONS = {
   A: [ // stratum = role × scenario order × reason-to-scenario assignment
@@ -18,7 +18,8 @@ var VERSIONS = {
     "a7", // personal · Birch first · Birch=preference
     "a8"  // personal · Birch first · Birch=principle
   ],
-  AP: ["a1-p","a2-p","a3-p","a4-p","a5-p","a6-p","a7-p","a8-p"] // pilot: same strata, with the extra page about the materials
+  AP: ["a1-p","a2-p","a3-p","a4-p","a5-p","a6-p","a7-p","a8-p"], // first pilot (closed)
+  AP2: ["a1-p2","a2-p2","a3-p2","a4-p2","a5-p2","a6-p2","a7-p2","a8-p2"] // second pilot, revised wording
 };
 (function(){
   var q = new URLSearchParams(location.search);
